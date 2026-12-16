@@ -1,0 +1,6 @@
+{
+  "name": "Vipassana — Dhamma Companion",
+  "description": "Bilingual (RU/EN) Telegram Mini App and Bot companion for Vipassana meditation courses in the tradition of S. N. Goenka, designed in a calm white-and-gold Buddhist aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
