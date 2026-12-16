@@ -113,12 +113,12 @@ export async function loadAllData(): Promise<{
   live: boolean;
 }> {
   try {
-    const [questions, regions, stats] = await Promise.all([
-      request<BilingualQuestion[]>('/questions'),
-      request<RegionsPayload>('/regions'),
-      request<StatsPayload>('/stats'),
-    ]);
-    return { questions, regions, stats, live: true };
+    const boot = await request<{
+      questions: BilingualQuestion[];
+      regions: RegionsPayload;
+      stats: StatsPayload;
+    }>('/bootstrap');
+    return { questions: boot.questions, regions: boot.regions, stats: boot.stats, live: true };
   } catch {
     return getFallbackData();
   }

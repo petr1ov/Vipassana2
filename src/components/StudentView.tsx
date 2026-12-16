@@ -126,6 +126,9 @@ export function StudentView({
             {!heroImgErr ? (
               <img
                 src={HERO_LOTUS_IMG}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 alt={lang === 'ru' ? 'Белый лотос на тихой воде с золотыми отблесками' : 'White lotus resting on still water with gentle gold reflections'}
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgErr(true)}
@@ -522,6 +525,8 @@ export function StudentView({
             {!bellImgErr ? (
               <img
                 src={BELL_GOLD_IMG}
+                loading="lazy"
+                decoding="async"
                 alt={lang === 'ru' ? 'Золотая поющая чаша и гладкий белый камень на льне' : 'Antique gold singing bowl and smooth white river stone on linen'}
                 referrerPolicy="no-referrer"
                 onError={() => setBellImgErr(true)}

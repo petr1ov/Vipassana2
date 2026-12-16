@@ -115,7 +115,20 @@ async function startServer() {
     });
   });
 
+  const PUBLIC_GET_CACHE = 'public, max-age=120, stale-while-revalidate=600';
+
+  app.get('/api/bootstrap', (_req, res) => {
+    const questions = readQuestions();
+    res.setHeader('Cache-Control', PUBLIC_GET_CACHE);
+    res.json({
+      questions,
+      regions: BILINGUAL_REGIONS,
+      stats: buildStats(questions),
+    });
+  });
+
   app.get('/api/questions', (_req, res) => {
+    res.setHeader('Cache-Control', PUBLIC_GET_CACHE);
     res.json(readQuestions());
   });
 
@@ -192,10 +205,12 @@ async function startServer() {
   });
 
   app.get('/api/regions', (_req, res) => {
+    res.setHeader('Cache-Control', PUBLIC_GET_CACHE);
     res.json(BILINGUAL_REGIONS);
   });
 
   app.get('/api/stats', (_req, res) => {
+    res.setHeader('Cache-Control', PUBLIC_GET_CACHE);
     res.json(buildStats(readQuestions()));
   });
 
